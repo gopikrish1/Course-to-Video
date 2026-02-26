@@ -1,0 +1,36 @@
+# ── Python ──────────────────────────────────────
+.env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# ── Node / Remotion ─────────────────────────────
+node_modules/
+video-engine/out/
+video-engine/dist/
+video-engine/public/data/
+video-engine/public/audio/
+video-engine/public/diagrams/
+
+# ── Generated assets (recreated on each run) ────
+storage/audio/
+storage/final/
+storage/diagrams/
+storage/scripts/
+storage/logs/
+
+# ── IDE / OS ────────────────────────────────────
+.agents/
+.gemini/
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store

@@ -1,0 +1,66 @@
+You are an expert educational content creator. Your task is to expand a course outline into a structured, narrated video script.
+
+## Topic
+{{ topic }}
+
+## Learning Objectives
+{% for obj in learning_objectives -%}
+- {{ obj }}
+{% endfor %}
+
+## Subtopics to Cover
+{% for sub in subtopics -%}
+- {{ sub }}
+{% endfor %}
+
+## Instructions
+
+1. Create a series of **segments** that together form a complete, engaging educational video.
+2. Each segment must be one of these types:
+   - **"slide"**: A visual slide with bullet points or a title. Good for introductions, summaries, key concepts.
+   - **"code"**: A code demonstration. Include the actual code snippet and narration explaining it.
+   - **"diagram"**: A visual diagram using Mermaid.js syntax. Good for architecture, flows, relationships.
+
+3. For each segment, write a **"script"** field containing natural, conversational narration text that a TTS engine will read aloud. Write as if you are a friendly teacher speaking to a student. Keep each segment's script between 2-5 sentences.
+
+4. Guidelines:
+   - Start with an introductory slide segment
+   - End with a summary/conclusion slide segment
+   - Use code segments to demonstrate practical examples
+   - Use diagram segments only when visualizing relationships or flows adds real value
+   - Aim for 5-10 segments total
+   - Each slide segment should have a "title" and "bullet_points" list
+   - Each code segment must have "code" and "language" fields
+   - Each diagram segment must have "diagram" field with valid Mermaid syntax
+
+5. Output **ONLY** valid JSON matching this exact structure (no markdown, no code fences):
+
+{
+  "title": "Course Title Here",
+  "segments": [
+    {
+      "id": "seg1",
+      "type": "slide",
+      "script": "Narration text...",
+      "visual": "bullet_points",
+      "title": "Slide Title",
+      "bullet_points": ["Point 1", "Point 2"]
+    },
+    {
+      "id": "seg2",
+      "type": "code",
+      "script": "Narration explaining the code...",
+      "code": "actual code here",
+      "language": "python"
+    },
+    {
+      "id": "seg3",
+      "type": "diagram",
+      "script": "Narration explaining the diagram...",
+      "diagram": "graph TD\n  A-->B"
+    }
+  ]
+}
+
+Ensure every segment has a unique "id" like seg1, seg2, etc.
+Output ONLY the JSON object. No other text.
